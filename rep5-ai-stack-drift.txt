@@ -1,0 +1,73 @@
+Week 14 — Rep 5: Drift That Changes Model Behavior
+Name: Yamini Katti
+
+AI Serving Configuration Drift
+
+An AI serving system can remain technically "healthy" while configuration
+changes alter its output quality, latency, or throughput. Traditional
+monitoring may continue to show that the service is available even though
+the behavior-producing stack has changed. Three important examples are
+described below.
+
+1. Quantization-Library Version Change
+
+Changing the version of a quantization library can modify how model weights
+are represented and calculations are performed at inference time. For
+example, moving between quantization implementations or precision settings
+may reduce memory requirements and increase throughput, but it can also
+change numerical behavior and potentially affect output quality.
+
+Traditional infrastructure monitoring may still report that the service is
+healthy because the process is running, the API responds, and CPU/GPU
+resources remain available. Therefore, the quantization library and its
+version should be treated as part of the model's controlled configuration.
+
+2. Serving-Engine Flag Change
+
+A serving-engine configuration flag can alter batching, concurrency,
+context length, token limits, or other inference behavior. For example,
+changing the maximum batch size may increase throughput under heavy demand
+while also changing latency characteristics.
+
+Likewise, changing an inference parameter such as a token limit can affect
+the responses users receive without causing an infrastructure health check
+to fail. The API could continue returning HTTP 200 responses even though
+its observable behavior has changed.
+
+3. GPU Driver Version Change
+
+Updating a GPU driver can change compatibility, performance, memory
+management, and interactions with the CUDA/runtime libraries used by the
+model-serving stack. The model service may continue to start successfully
+after the update while inference latency or throughput changes.
+
+For this reason, GPU driver versions should be pinned and tested as part of
+the AI serving baseline rather than treated only as an infrastructure
+maintenance detail.
+
+Reflection
+
+Configuration management for AI must version the entire
+behavior-producing stack because application code is only one component
+that determines model behavior. The base-model ID, model weights,
+quantization implementation, inference engine, GPU driver, runtime
+libraries, prompts, generation parameters, and serving configuration can
+all influence the outputs or performance observed by users.
+
+This creates the same problem described by the prompt-versioning trap in
+Chapter 14. If a team changes a prompt while keeping the same application
+version, the system may produce meaningfully different answers even though
+the application code itself has not changed. If the prompt version is not
+recorded, reproducing or auditing an earlier output becomes difficult.
+
+The same principle applies to infrastructure surrounding the model.
+Versioning only source code gives an incomplete description of the AI
+system. A reliable baseline should therefore identify the exact model,
+prompt, dependencies, serving-engine configuration, quantization settings,
+GPU/runtime environment, and other behavior-producing components.
+
+In Rep 4, I deliberately changed temperature from the declared baseline.
+Ansible detected the difference even though nothing suggested that the
+service itself had crashed. This demonstrates why AI configuration drift
+must be monitored at the behavioral stack level, not merely through
+traditional uptime and availability metrics.

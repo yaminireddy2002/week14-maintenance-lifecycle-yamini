@@ -1,0 +1,22 @@
+Week 14 — Run Notes
+Name: Yamini Katti
+
+REP 7 — AIBOM VALIDATION
+
+The AIBOM was created in CycloneDX format. The assignment states that
+CycloneDX CLI validation should be performed if the CLI is available.
+A compatible validator was not available in my WSL environment.
+
+I verified that aibom.cdx.json is syntactically valid JSON using:
+
+python3 -m json.tool aibom.cdx.json
+
+The command completed successfully and displayed:
+
+AIBOM JSON syntax: VALID
+
+This verifies JSON syntax only and is not represented as CycloneDX
+schema validation.
+
+Evidence:
+Screenshots/Rep7-AIBOM-JSON-Check.png

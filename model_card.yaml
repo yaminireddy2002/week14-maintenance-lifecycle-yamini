@@ -1,0 +1,76 @@
+# Week 14 - Rep 6: Governance-Grade Model Card
+# Student: Yamini Katti
+
+model:
+  name: ministry-rag-summarizer
+  version: "1.0.0"
+  lifecycle_stage: migration_required
+
+retirement:
+  provider_retirement_date: "2026-06-15"
+  retire_after: "2026-08-15"
+  successor_model_id: "claude-sonnet-4-6"
+  status: "migration_required"
+
+base_model:
+  provider: Anthropic
+  model_id: "claude-sonnet-4-20250514"
+  pinned: true
+
+purpose:
+  intended_use: >
+    Summarize approved ministry documents retrieved through a
+    retrieval-augmented generation (RAG) workflow.
+  intended_users:
+    - ministry staff
+    - authorized reviewers
+  out_of_scope:
+    - autonomous policy decisions
+    - legal advice
+    - unsupervised high-impact decisions
+
+evaluation:
+  status: targets_not_measured
+  groundedness_target: 0.90
+  hallucination_rate_max_target: 0.05
+  human_label_agreement_target: 0.85
+  latency_p95_ms_target: 2500
+
+promotion_gate:
+  require_groundedness_target: true
+  require_hallucination_target: true
+  require_human_label_agreement: true
+  require_security_review: true
+  require_human_approval: true
+
+governance:
+  nist_ai_rmf:
+    functions:
+      - GOVERN
+      - MAP
+      - MEASURE
+      - MANAGE
+
+  eu_ai_act:
+    classification: "Requires human legal/regulatory confirmation"
+    status_note: "Classification must be re-verified against current law before production."
+
+  iso_iec_42001:
+    control_focus: "AI lifecycle governance and documented risk management"
+
+artifacts:
+  aibom: "aibom.cdx.json"
+  audit_trail:
+    storage: "WORM"
+    immutable: true
+
+retirement:
+  provider_retirement_date: "2026-06-15"
+  retire_after: "2026-08-15"
+  successor_model_id: "claude-sonnet-4-6"
+  status: "migration_required"
+
+human_accountability:
+  promotion_approver: "Authorized human reviewer"
+  risk_acceptance_signatory: "Authorized human system owner"
+  ai_may_sign: false

@@ -1,0 +1,27 @@
+Week 14 — Rep 1: CVE Feed Triage
+Name: Yamini Katti
+
+Prediction Before Running the Scorer
+
+Before running patch_triage.py, I predict that CVE-2026-10122 will be classified as EMERGENCY. It has a CVSS score of 9.8, is listed as actively exploited through KEV, is internet-facing, and has an available fix. These factors together create the highest immediate exposure in the provided feed.
+
+I also expect CVE-2026-10733 to receive a high priority because it has a CVSS score of 9.1 and is actively exploited. However, because it is not internet-facing, I predict that it will rank below CVE-2026-10122.
+
+Post-Run Reflection
+
+After running the scorer, my prediction was confirmed. CVE-2026-10122
+was classified as EMERGENCY, while CVE-2026-10733 was classified as
+HIGH and CVE-2026-10477 as MEDIUM.
+
+I defend the scorer's decision to rank CVE-2026-10733 above
+CVE-2026-10477 for this hypothetical estate. Although
+CVE-2026-10477 is internet-facing, CVE-2026-10733 has a CVSS score of
+9.1 and is listed as actively exploited through KEV. Confirmed active
+exploitation provides strong evidence of immediate threat activity.
+
+However, internet exposure remains an important contextual factor.
+If CVE-2026-10477 affected a critical public-facing service with
+sensitive data or compensating controls were weak, I could justify
+raising its operational priority. Therefore, the deterministic ranking
+is a defensible baseline, but the human administrator must incorporate
+verified estate context before approving the maintenance schedule.

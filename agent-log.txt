@@ -1,0 +1,251 @@
+Rep 1
+
+AI assistance used:
+I used ChatGPT to help interpret the CVE fields and organize my
+prediction and reflection.
+
+Work I performed:
+Before running the deterministic scorer, I recorded my prediction that
+CVE-2026-10122 would receive the highest priority. I then personally
+ran patch_triage.py against cve_feed.json and compared the actual output
+with my prediction.
+
+Human intervention:
+I reviewed the scorer output and retained responsibility for interpreting
+the prioritization and deciding whether the ordering was appropriate for
+the hypothetical estate.
+
+Accountability:
+AI did not determine the final maintenance schedule or accept
+vulnerability risk. Those decisions remain human responsibilities.
+
+Rep 2
+
+AI assistance used:
+I used ChatGPT to compare the deterministic CVE ranking with an AI-generated risk interpretation.
+
+Where AI helped:
+AI helped explain why KEV status, internet exposure, CVSS severity, and fix availability can produce different priorities.
+
+Where AI could be wrong:
+AI may infer dependencies, business impact, exploit paths, or remediation requirements that are not contained in the supplied CVE data.
+
+Human intervention:
+I compared the AI recommendation against patch_triage.py and the original cve_feed.json. I retained responsibility for deciding which ranking I would use. AI did not approve the maintenance schedule or accept risk.
+
+Rep 3
+
+AI assistance used:
+I used ChatGPT to help organize the change-record structure and identify
+the required fields.
+
+Human intervention:
+I reviewed the proposed change, rollback logic, and deferred-risk
+treatment against the supplied CVE data.
+
+Accountability boundary:
+AI did not approve the production change or complete the risk-acceptance
+signature. Those decisions remain the responsibility of an authorized
+human owner.
+
+Rep 4
+
+AI assistance used:
+I used ChatGPT for guidance in creating a small five-task Ansible
+playbook and understanding how to perform the drift-detection exercise.
+
+Work I performed:
+I installed and ran Ansible in WSL, executed the playbook to establish
+the baseline, deliberately added temperature=0.9 to the managed
+configuration, and ran ansible-playbook site.yml --check --diff.
+
+Result verified:
+I reviewed the diff myself and confirmed that Ansible detected the
+manually introduced configuration drift. The dry run reported
+changed=1 and failed=0.
+
+Human intervention:
+I interpreted the detected difference and determined that the extra
+temperature setting represented unauthorized drift. AI did not approve
+or automatically remediate the configuration change.
+
+Rep 5
+
+AI assistance used:
+I used ChatGPT to help organize three examples of AI-serving configuration
+drift and explain their relationship to configuration management.
+
+Human review:
+I reviewed each example and connected it to the configuration-drift
+exercise I performed in Rep 4.
+
+What I learned:
+Traditional system health does not prove that an AI system is behaving
+identically to its approved baseline. Model behavior can change because
+of prompts, inference settings, dependencies, serving engines, drivers,
+or other components even when the service remains available.
+
+Accountability:
+AI assisted with explanation and organization. I retained responsibility
+for determining which configuration elements belong in the controlled
+baseline.
+
+
+Rep 6
+
+AI assistance used:
+I used ChatGPT to help organize the governance-grade model card and
+identify fields relevant to promotion gates.
+
+Human intervention:
+I reviewed the fields and deliberately classified the evaluation
+numbers as targets rather than measured results because I did not
+perform a formal evaluation that would support claiming measured
+performance.
+
+Accountability:
+I retained responsibility for the model-card contents and promotion
+criteria. AI did not approve the model for production, perform risk
+acceptance, or provide a human sign-off.
+
+Rep 7
+
+AI assistance used:
+I used ChatGPT to help organize the CycloneDX AIBOM, the SPDX view,
+and the explanation of AI component inventory.
+
+Work I performed:
+I created the AIBOM files and checked aibom.cdx.json using Python's
+JSON validation tool.
+
+AI/tool limitation:
+A compatible CycloneDX schema validator was not available in my WSL
+environment. I therefore verified JSON syntax only and did not claim
+that this was full CycloneDX schema validation.
+
+Human intervention:
+I reviewed the AIBOM components and retained responsibility for the
+inventory. I did not invent deployed dependency versions that I had
+not actually verified.
+
+Rep 8
+
+AI assistance used:
+I used ChatGPT to help organize the model-deprecation migration
+process and explain the risk associated with fine-tuned derivatives.
+
+Work I performed:
+I ran a repository grep for the exact pinned model ID and reviewed
+the locations where the model dependency appeared.
+
+The search identified references in model_card.yaml, aibom.cdx.json,
+aibom-spdx-notes.txt, and model-migration-runbook.txt.
+
+Human intervention:
+I reviewed the inventory results and determined which artifacts would
+need to be considered during a migration. I understand that provider
+retirement dates must be verified from a current authoritative source
+before an operational retirement decision is made.
+
+Accountability:
+AI did not select or approve a successor model, accept migration risk,
+authorize production cutover, or authorize model retirement. Those
+decisions remain human responsibilities.
+
+Rep 9
+
+AI assistance used:
+I used ChatGPT to help organize the ministry-rag-summarizer across
+the NIST AI RMF, EU AI Act, and ISO/IEC 42001 perspectives.
+
+Human intervention:
+I reviewed the framework mapping against the purpose, intended use,
+limitations, evaluation targets, and governance controls documented
+for the AI service.
+
+Regulatory accountability:
+I did not treat an AI-generated regulatory classification as a final
+legal determination. The actual EU AI Act classification must be
+confirmed by an authorized human using the real deployment context
+and current regulatory requirements.
+
+What I learned:
+The three frameworks provide complementary governance layers. NIST
+AI RMF structures AI risk management, the EU AI Act establishes
+applicable legal obligations, and ISO/IEC 42001 provides an
+organizational AI management-system approach.
+
+Accountability:
+AI assisted with organizing the framework analysis but did not make
+the final regulatory classification or accept organizational risk.
+
+Rep 10
+
+AI assistance used:
+I used ChatGPT to help locate and organize current information about
+the EU AI Act implementation timeline.
+
+Human verification:
+I reviewed the information against current European Commission and
+EUR-Lex sources dated as of August 8, 2026.
+
+Important update identified:
+The assignment asks whether the AI Omnibus has been formally adopted.
+Current official information shows that the final AI Omnibus Regulation
+entered into force in July 2026. Therefore, I did not repeat an older
+statement that the proposal was still pending.
+
+What I learned:
+Regulatory information requires lifecycle maintenance just like
+technical dependencies and CVE information. A previously accurate
+governance record can become outdated when legislation, deadlines, or
+implementation guidance changes.
+
+Accountability:
+AI assisted with research and organization but did not make the final
+legal classification of the AI service or accept regulatory risk.
+
+Rep 11
+
+AI assistance used:
+I used ChatGPT to help organize the hypothetical model registry and
+retirement categories for the lifecycle exercise.
+
+Human intervention:
+I reviewed which versions had an operational purpose and classified
+them as live, rollback-reserve, or cast away.
+
+Retirement decision:
+I retained the current model and a temporary rollback reserve while
+identifying the obsolete base-model configuration for retirement after
+required evidence is preserved.
+
+Theological reflection:
+I connected Ecclesiastes 3:6 to the concrete lifecycle decision to
+remove an obsolete operational dependency rather than retaining every
+version indefinitely.
+
+Accountability:
+AI did not authorize model retirement, deletion of records, or risk
+acceptance. Final retirement remains an accountable human decision.
+
+Capstone Rep — LIFECYCLE_PLAN.txt
+
+AI assistance used:
+I used ChatGPT to help organize the work from Reps 1–11 into a
+coherent lifecycle plan following the required assignment structure.
+
+Human intervention:
+I reviewed the plan against the artifacts and exercises completed
+during Week 14. I retained distinctions between measured evidence,
+targets, tool limitations, and human decisions.
+
+AI-honesty line:
+AI assisted with drafting and organization. I personally reviewed the
+submitted material and retain responsibility for understanding and
+explaining the work.
+
+Accountability:
+AI did not sign risk acceptance, make the final regulatory
+classification, approve model promotion, authorize production cutover,
+or authorize model retirement.

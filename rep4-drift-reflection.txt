@@ -1,0 +1,56 @@
+Week 14 — Rep 4: Configuration Drift Detection
+Name: Yamini Katti
+
+Prediction Before the Drift Check
+
+Before running the Ansible dry run, I expected Ansible to detect the
+extra temperature=0.9 line that I deliberately added to the managed
+AI service configuration. I expected --check mode to report that a
+change would be required without actually modifying the file.
+
+Actual Result
+
+The command:
+
+ansible-playbook site.yml --check --diff
+
+successfully detected configuration drift. The diff identified
+temperature=0.9 as an extra line in the current configuration that
+was not part of the desired state defined in site.yml. The play recap
+reported changed=1 and failed=0, confirming that Ansible detected a
+required correction without an execution failure.
+
+Diff Explanation
+
+The "--- before" line represents the configuration currently present
+on the system. The "+++ after" line represents the configuration
+Ansible expects based on the playbook.
+
+The model=ministry-rag-summarizer line identifies the managed AI
+service. The temperature=0.2 line defines the intended model
+temperature, while max_tokens=512 defines the intended output-token
+limit.
+
+The line "-temperature=0.9" is marked for removal because I manually
+added it after establishing the baseline. It therefore represents
+configuration drift. The changed status means Ansible determined that
+the actual configuration no longer matched the declared configuration.
+
+Reflection
+
+Using --check is the appropriate default for drift detection because
+it allows an administrator to inspect a proposed change before altering
+the running system. Combining it with --diff provides evidence of the
+difference between the actual and desired states. This reduces the risk
+of blindly applying a configuration change that could affect production.
+
+The exercise also demonstrates why configuration management is more
+than automation. The playbook establishes a repeatable baseline, while
+the dry run provides a controlled way to identify deviations from that
+baseline. An administrator can review the difference, assess its impact,
+obtain approval when necessary, and only then remediate it.
+
+For an AI service, this discipline is particularly important because a
+configuration value such as temperature can alter model behavior even
+when the application remains available and traditional health checks
+continue to pass.

@@ -1,0 +1,35 @@
+Week 14 — Rep 7: SPDX 3.0 AI + Dataset Profile View
+Name: Yamini Katti
+
+AI System:
+Name: ministry-rag-summarizer
+Version: 1.0.0
+Lifecycle Stage: Evaluation
+
+AI Model:
+Base Model ID: claude-sonnet-4-20250514
+Relationship: Base-model dependency of ministry-rag-summarizer
+
+Dataset:
+Name: ministry-approved-documents
+Version: 1.0
+Purpose: Approved source documents for retrieval-augmented generation
+Relationship: Dataset used by the RAG service
+
+Software Dependencies:
+1. langchain — exact deployed version must be pinned before production.
+2. pgvector — exact deployed version must be pinned before production.
+
+SPDX View:
+The SPDX representation describes the AI model, dataset, software
+dependencies, and relationships among those assets. The purpose is to
+make the AI supply chain traceable rather than leaving model and dataset
+dependencies as undocumented operational knowledge.
+
+CycloneDX and SPDX Comparison:
+The CycloneDX ML-BOM provides a machine-readable inventory of the
+components that make up the AI service. The SPDX view describes similar
+assets while emphasizing their identities and relationships through the
+AI and Dataset profiles. Both approaches improve traceability and make
+dependencies easier to locate when a component must be updated,
+investigated, or retired.

@@ -1,0 +1,24 @@
+Week 14 — Rep 2: AI-Assisted CVE Triage
+Name: Yamini Katti
+
+AI Triage Comparison
+
+I asked an AI assistant to review the same cve_feed.json file, rank the five vulnerabilities, and recommend a patch schedule. I then compared the AI recommendation with the deterministic output from patch_triage.py.
+
+The deterministic scorer ranked CVE-2026-10122 first as EMERGENCY because it combines CVSS 9.8, active exploitation through KEV, internet exposure, and an available fix. CVE-2026-10733 ranked second because it is actively exploited and has a CVSS score of 9.1, although it is not internet-facing. CVE-2026-10477 ranked below it because it is internet-facing but is not listed in KEV.
+
+The most important case was CVE-2026-10588. It has a CVSS score of 8.1, but has_fix is false. I would not treat this as an immediate patch task because no patch currently exists. Instead, I would apply compensating controls such as access restrictions, additional monitoring, and the vendor's recommended mitigation until a fix becomes available.
+
+I would act primarily on the deterministic scorer because its rules are transparent, repeatable, and auditable. AI can help interpret the results and suggest possible actions, but it may introduce assumptions that are not present in the vulnerability feed. For example, it could infer dependencies, business impact, or exposure that have not actually been verified.
+
+The human system administrator must therefore own the final maintenance schedule. AI can support prioritization, but it cannot accept organizational risk or approve a production change.
+
+AI-versus-Scorer Gap
+
+The AI broadly agreed that active exploitation and high CVSS severity
+deserved priority, but its recommendation was less deterministic than
+patch_triage.py because it introduced contextual considerations beyond
+the supplied fields. I treated any unverified dependency, business
+impact, or exposure assumption as advisory rather than factual. I also
+confirmed that CVE-2026-10588 has no available fix, so mitigation rather
+than an invented patch schedule is the appropriate response.

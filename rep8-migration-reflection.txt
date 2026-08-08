@@ -1,0 +1,58 @@
+Week 14 — Rep 8: Deprecation Migration Reflection
+Name: Yamini Katti
+
+Inventory Result
+
+I searched the repository for the exact pinned base-model ID,
+claude-sonnet-4-20250514. The grep search identified references in
+aibom-spdx-notes.txt, aibom.cdx.json, model-migration-runbook.txt,
+and model_card.yaml.
+
+This inventory step is important because a team cannot reliably migrate
+a dependency that it does not know exists. Searching for the exact model
+ID provides evidence of where the retiring model is referenced across
+the application and its governance artifacts.
+
+Fine-Tuned Derivatives
+
+Fine-tuned derivatives should be investigated first during a base-model
+deprecation. A derivative may continue supporting inference while the
+underlying base model remains available, creating the impression that
+there is no immediate problem.
+
+However, continued inference does not necessarily mean the organization
+will be able to retrain, modify, or reproduce that derivative after the
+base model is retired. If reconstruction depends on the original base,
+waiting until retirement can leave the organization with an inference-only
+asset that eventually becomes irrecoverable.
+
+This is why I would identify derivatives before beginning the ordinary
+migration sequence and document each dependency in the AIBOM.
+
+Migration Approach
+
+My migration process would:
+
+1. Inventory every reference to the pinned model ID.
+2. Identify and prioritize any fine-tuned derivatives.
+3. Update the AIBOM with all discovered dependencies.
+4. Select and pin an approved successor model.
+5. Evaluate the old and new models against the same held-out dataset.
+6. Deploy the successor to staging.
+7. Shadow production traffic without initially serving the new output.
+8. Perform a reversible canary cutover.
+9. Update the model card and obtain human approval.
+10. Remove remaining references to the retired model and preserve the
+    required audit artifacts.
+
+Reflection
+
+Model deprecation should be managed like other end-of-life technology.
+The migration must be dated, owned, tested, observable, and reversible.
+A provider retirement date should never be copied from an old example
+and assumed to remain correct. It must be verified against the current
+official provider documentation before an operational decision is made.
+
+AI can help locate references, organize migration tasks, and summarize
+evaluation evidence. However, a human owner must approve the successor,
+promotion decision, risk acceptance, and final retirement.

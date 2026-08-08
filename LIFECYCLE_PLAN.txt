@@ -1,0 +1,505 @@
+WEEK 14 — AI SERVICE LIFECYCLE PLAN
+
+Name: Yamini Katti
+AI Service: Ministry RAG Summarizer
+Document Version: 1.0
+Review Date: August 8, 2026
+
+
+PURPOSE
+
+This lifecycle plan defines how the Ministry RAG Summarizer will be
+patched, changed, evaluated, governed, migrated, and retired throughout
+its operational life. The service uses retrieval-augmented generation
+(RAG) to summarize approved ministry documents for authorized users.
+
+The objective is not only to keep the service available, but also to
+ensure that its behavior-producing components remain controlled,
+traceable, reviewable, reversible, and subject to accountable human
+oversight.
+
+
+======================================================================
+1. PATCH AND VULNERABILITY POLICY
+======================================================================
+
+Vulnerability management will use deterministic triage rather than
+informal judgment alone. CVEs will be evaluated using available evidence
+such as CVSS severity, known exploitation status, internet exposure,
+availability of a fix, and relevance to the deployed environment.
+
+The operational tiers are:
+
+EMERGENCY
+Act immediately when the deterministic triage policy identifies an
+urgent vulnerability. The Week 14 sample scorer places the highest-risk
+case in this category with a target patch window of 24 hours.
+
+HIGH
+Prioritize for accelerated remediation, normally within the current
+patch cycle or within the defined high-priority maintenance window.
+
+MEDIUM
+Schedule remediation for the next approved maintenance window after
+reviewing exposure and operational impact.
+
+LOW
+Track and defer when justified, while retaining the vulnerability in
+the risk register for future reassessment.
+
+A vulnerability without an available fix will not be treated as though
+a patch exists. Compensating controls may include exposure reduction,
+access restrictions, service isolation, enhanced monitoring, or other
+appropriate mitigation until remediation becomes available.
+
+The deterministic scorer establishes a repeatable starting point, but
+it does not own the maintenance schedule. A human system owner reviews
+business context, exposure, dependencies, and operational consequences.
+
+Any decision to defer a material vulnerability requires a documented
+risk acceptance containing the accountable human's name, decision,
+reason, review/expiration date, and approval date.
+
+AI tools may summarize CVEs, recommend priorities, or identify possible
+mitigations. They may not sign or approve a risk acceptance.
+
+
+======================================================================
+2. CHANGE AND CONFIGURATION POLICY
+======================================================================
+
+Every material production change must be reviewable and reversible.
+
+A change record will document:
+
+- who requested and approved the change;
+- what is being changed;
+- why the change is necessary;
+- when the change will occur;
+- prerequisites and validation checks;
+- implementation procedure;
+- monitoring requirements;
+- rollback triggers;
+- rollback procedure; and
+- accountable human approval.
+
+A change is not considered safely deployed merely because installation
+succeeds. Post-change validation must confirm that the expected service
+and AI behavior remain within the approved baseline.
+
+Configuration drift will be detected before remediation whenever
+practical. Ansible dry runs using:
+
+ansible-playbook site.yml --check --diff
+
+provide a mechanism for comparing declared configuration with actual
+configuration without immediately changing the target system.
+
+The Week 14 drift exercise demonstrated this principle by comparing the
+declared AI-service configuration with a deliberately modified value.
+The dry run identified the delta before remediation.
+
+AI behavior requires a broader baseline than conventional application
+configuration. The controlled behavior-producing stack includes:
+
+- exact base-model ID;
+- model/weight version;
+- prompt and prompt-template version;
+- retrieval configuration;
+- generation parameters such as temperature and token limits;
+- quantization implementation and settings;
+- serving-engine version and flags;
+- runtime and library dependencies;
+- GPU driver/runtime configuration; and
+- application configuration.
+
+A service may continue passing traditional health checks while one of
+these elements changes its output, latency, or throughput. Therefore,
+uptime alone is not sufficient evidence of configuration integrity.
+
+Prompt changes are treated as versioned configuration changes because a
+prompt can alter system behavior even when application source code is
+unchanged.
+
+
+======================================================================
+3. ASSET LIFECYCLE
+======================================================================
+
+The Ministry RAG Summarizer will use a five-stage lifecycle with an
+explicit promotion gate between stages.
+
+STAGE 1 — INVENTORY / INTAKE
+
+The exact model ID, source, dataset references, dependencies, intended
+use, ownership, and initial risk context are recorded.
+
+Gate:
+The asset cannot progress until ownership, exact model identity,
+intended use, and dependency information are documented.
+
+
+STAGE 2 — EVALUATION
+
+The candidate is evaluated against defined quality, safety, security,
+and operational criteria.
+
+The model card currently defines targets for measures such as:
+
+- groundedness;
+- maximum hallucination rate;
+- human-label agreement; and
+- p95 latency.
+
+Values that have not actually been measured are labeled as targets and
+must not be represented as observed performance.
+
+Gate:
+Required evaluations must be completed, results documented, unacceptable
+failures addressed, and the evaluation method reviewed.
+
+
+STAGE 3 — APPROVAL / PROMOTION
+
+The model card, AIBOM, evaluation evidence, security review, change
+record, and deployment plan are reviewed.
+
+Promotion-blocking conditions include:
+
+- missing exact base-model ID;
+- unacceptable groundedness;
+- unacceptable hallucination rate;
+- inadequate human-label agreement;
+- failed or missing security review;
+- incomplete dependency inventory; or
+- missing accountable human approval.
+
+Gate:
+An authorized human reviewer approves promotion. An AI agent cannot
+approve its own promotion or accept organizational risk.
+
+
+STAGE 4 — PRODUCTION / OPERATIONS
+
+The approved model operates under monitoring, patch management,
+configuration management, drift detection, evaluation, incident
+response, and change-control processes.
+
+Behavioral and operational evidence is compared with the approved
+baseline. Material changes are processed through change management
+rather than silently introduced.
+
+Gate for continued operation:
+The service must continue meeting defined operational, governance,
+security, and behavioral requirements. Significant drift or lifecycle
+events can trigger re-evaluation or migration.
+
+
+STAGE 5 — DEPRECATION / RETIREMENT
+
+Models and dependencies that no longer have an operational purpose move
+through controlled retirement.
+
+Retirement includes dependency inventory, successor evaluation,
+migration testing, rollback planning, reference cleanup, preservation of
+required evidence, AIBOM/model-card updates, and final human approval.
+
+Gate:
+An asset is removed from operational use only after dependencies are
+resolved, required evidence is preserved, and an accountable human
+authorizes retirement.
+
+The Model Lifecycle Board should therefore show clear state,
+accountability, evidence, and promotion/retirement gates rather than
+treating model deployment as a one-time event.
+
+
+======================================================================
+4. GOVERNANCE ARTIFACTS
+======================================================================
+
+MODEL CARD
+
+The governance-grade model card records:
+
+- service name and version;
+- exact pinned base-model ID;
+- intended and out-of-scope uses;
+- intended users;
+- evaluation status;
+- performance and quality targets;
+- promotion gates;
+- governance mappings;
+- retirement information; and
+- human-accountability requirements.
+
+Evaluation numbers are explicitly identified as targets when no formal
+measurement has been performed. This prevents unverified numbers from
+being presented as evidence.
+
+Human-label agreement is included because an automated evaluator must
+itself be checked against accountable human judgment. Poor agreement
+would weaken confidence in evaluation results produced by an AI judge.
+
+
+AIBOM
+
+The AI Bill of Materials provides an inventory of the AI service's
+important components.
+
+The Week 14 AIBOM includes:
+
+- the base-model dependency;
+- the ministry-approved-document dataset reference;
+- LangChain as a software dependency; and
+- pgvector as a software dependency.
+
+Unverified dependency versions are not presented as verified deployed
+versions. Exact production versions must be pinned before production.
+
+The AIBOM makes model dependencies discoverable when a vulnerability,
+deprecation, license issue, or migration event occurs. It reduces
+reliance on tribal knowledge.
+
+
+IMMUTABLE AUDIT TRAIL
+
+Governance evidence requiring preservation will be stored in
+write-once-read-many (WORM) or equivalent immutable storage.
+
+The retained evidence includes, where applicable:
+
+- approved model cards;
+- AIBOM versions;
+- evaluation reports;
+- change records;
+- risk acceptances;
+- promotion approvals;
+- configuration baselines;
+- migration evidence;
+- retirement approvals; and
+- relevant lifecycle decisions.
+
+Immutability protects the integrity of historical evidence and supports
+incident investigation, auditability, and governance review.
+
+
+======================================================================
+5. FRAMEWORK MAP
+======================================================================
+
+NIST AI RMF
+
+The service maps across GOVERN, MAP, MEASURE, and MANAGE.
+
+GOVERN:
+Ownership, accountability, lifecycle requirements, human approval, and
+risk-acceptance rules establish governance responsibilities.
+
+MAP:
+Intended use, users, limitations, dependencies, data context, and
+deployment context identify how the system is used and where risks may
+arise.
+
+MEASURE:
+Groundedness, hallucination, human-label-agreement, latency, security,
+and other evaluation evidence provide measurable criteria.
+
+MANAGE:
+Patch management, change control, configuration management, drift
+response, migration, monitoring, and retirement provide mechanisms for
+treating identified risks.
+
+
+EU AI ACT
+
+The Ministry RAG Summarizer is not automatically classified as
+high-risk merely because it uses an AI model. Classification depends on
+the system's actual intended purpose and deployment context.
+
+The model card therefore requires human legal/regulatory confirmation
+before production rather than allowing an AI tool to make the final
+classification.
+
+Regulatory status is treated as maintained information rather than a
+permanent fact. The applicable EU AI Act timeline and obligations must
+be re-verified against authoritative EU sources.
+
+The separate Rep 10 regulatory record contains the dated status review
+performed on August 8, 2026.
+
+
+ISO/IEC 42001
+
+ISO/IEC 42001 provides an AI management-system perspective for managing
+AI consistently throughout its lifecycle.
+
+This plan supports that approach through documented ownership, risk
+management, lifecycle controls, model documentation, dependency
+inventory, evaluation, controlled changes, monitoring, retirement, and
+continual review.
+
+The three frameworks are complementary:
+
+NIST AI RMF structures AI risk-management activities.
+
+The EU AI Act establishes applicable legal obligations based on the
+system and its context.
+
+ISO/IEC 42001 supports repeatable organizational management processes
+for governing AI.
+
+
+======================================================================
+6. DEPRECATION AND RETIREMENT PLAN
+======================================================================
+
+Model deprecation is treated as a planned lifecycle event rather than an
+emergency that begins on the provider's final retirement day.
+
+STEP 0 — INVENTORY
+
+Search the entire repository and relevant estate for the exact pinned
+model ID.
+
+The Week 14 inventory grep located the model dependency in:
+
+- model_card.yaml;
+- aibom.cdx.json;
+- aibom-spdx-notes.txt; and
+- model-migration-runbook.txt.
+
+The AIBOM must be updated whenever new dependencies or derivatives are
+discovered.
+
+
+DERIVATIVE-FIRST RULE
+
+Fine-tuned derivatives are investigated before ordinary migration work.
+
+A derivative may continue supporting inference while the base model
+remains available, but that does not guarantee that it can be retrained,
+modified, or reconstructed after the base model disappears.
+
+Waiting until retirement can therefore create an inference-only asset
+that later becomes irrecoverable.
+
+Every derivative must be identified, assigned an owner, documented in
+the AIBOM, and given an explicit migration or retirement decision.
+
+
+SUCCESSOR EVALUATION
+
+The successor model must be pinned by exact ID and evaluated against the
+same held-out evaluation set used for the current system.
+
+The comparison includes:
+
+- quality and groundedness;
+- hallucination behavior;
+- human-label agreement;
+- latency and throughput;
+- safety and security requirements;
+- prompt/tool compatibility;
+- cost considerations; and
+- operational dependencies.
+
+A newer model is not automatically approved merely because it is newer.
+
+
+STAGING AND SHADOWING
+
+The successor is first deployed to staging. Production traffic may then
+be shadowed to the new model without initially serving the new output to
+users.
+
+Differences between the current and successor behavior are measured and
+reviewed.
+
+
+CANARY CUTOVER
+
+Migration uses a reversible canary deployment.
+
+A small percentage of production traffic is routed to the successor
+first. Error rates, latency, evaluation signals, and other approved
+metrics are monitored.
+
+Traffic is increased only when the defined gates pass. Failure triggers
+rollback according to the approved change record.
+
+
+RETIREMENT
+
+Each deprecated version receives a nonblank retire_after date.
+
+For the obsolete model/configuration identified in this Week 14
+exercise:
+
+retire_after: 2026-08-15
+
+This is an internal lifecycle deadline for the exercise, not a provider
+retirement date.
+
+Before final retirement:
+
+- verify that no production references remain;
+- verify that no required derivative remains dependent on the asset;
+- update the model card;
+- update the AIBOM;
+- preserve required evaluation and change evidence;
+- archive required governance artifacts to WORM storage;
+- obtain accountable human approval; and
+- close the retirement change record.
+
+AI may help locate references and summarize migration evidence, but it
+cannot authorize the final retirement decision.
+
+
+======================================================================
+THEOLOGICAL FOOTNOTE
+======================================================================
+
+Ecclesiastes 3:1 and 3:6 describe seasons, including "a time to keep,
+and a time to cast away." I see that principle in lifecycle management
+as a responsibility to know when retaining a technical asset still
+serves a legitimate purpose and when continued retention creates
+unnecessary risk.
+
+In this plan, I intentionally keep the approved live model and retain a
+rollback version only while it has a defined recovery purpose. I choose
+to cast away the obsolete claude-sonnet-4-20250514 operational
+configuration by the internal retire_after date of August 15, 2026,
+after migration dependencies have been resolved and required evidence
+has been preserved.
+
+Casting away is not careless deletion. It is a controlled decision to
+stop treating an obsolete dependency as an operational asset while
+preserving the records required for accountability. This prevents
+storage waste, catalog clutter, unnecessary audit surface, maintenance
+burden, and confusion about which model is actually approved.
+
+For me, responsible stewardship means not only maintaining technology
+well while it is useful, but also having the discipline to retire it
+deliberately when its season has ended.
+
+
+======================================================================
+AI-HONESTY AND HUMAN ACCOUNTABILITY STATEMENT
+======================================================================
+
+AI assistance was used during this Week 14 exercise to help organize
+written material, explain technical concepts, compare governance
+approaches, and support development of lifecycle artifacts.
+
+I reviewed the generated material, ran the required commands myself,
+examined the resulting output, documented tool limitations, and retained
+responsibility for the submitted work.
+
+AI did not sign a risk acceptance, approve a production promotion,
+perform a final regulatory classification, authorize a migration,
+approve deletion of evidence, or authorize model retirement.
+
+Those decisions remain the responsibility of accountable human owners.
+
+END OF LIFECYCLE PLAN

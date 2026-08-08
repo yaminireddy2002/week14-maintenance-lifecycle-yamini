@@ -1,0 +1,88 @@
+Week 14 — Rep 9: Governance Framework Mapping
+Name: Yamini Katti
+
+System: ministry-rag-summarizer
+
+A. NIST AI Risk Management Framework (AI RMF)
+
+The ministry-rag-summarizer can be mapped across the four NIST AI RMF
+functions: GOVERN, MAP, MEASURE, and MANAGE.
+
+GOVERN is supported by the model card's documented ownership, intended
+use, promotion requirements, human approval, and risk-accountability
+fields. These establish responsibilities and governance expectations
+for the AI service.
+
+MAP is supported by documenting the system's intended purpose, intended
+users, out-of-scope uses, base-model dependency, dataset, and operating
+context. These fields help the team understand where the system is used
+and what risks may arise from that context.
+
+MEASURE is supported by the evaluation section of the model card,
+including groundedness, hallucination-rate, human-label-agreement, and
+latency targets. These measures provide criteria for determining whether
+the model is performing acceptably before promotion.
+
+MANAGE is supported by promotion gates, change management, vulnerability
+triage, configuration-drift detection, model migration, and retirement
+planning. These controls provide actions for responding when measured
+risk or system behavior becomes unacceptable.
+
+B. EU AI Act
+
+The ministry-rag-summarizer is designed to summarize approved documents
+through retrieval-augmented generation. Its stated scope excludes
+autonomous policy decisions, legal advice, and unsupervised high-impact
+decisions.
+
+For this exercise, I would not automatically classify the service as
+high-risk solely because it uses an AI model. Its final EU AI Act
+classification depends on its actual intended purpose, deployment
+context, affected users, and whether it is used in a regulated high-risk
+use case.
+
+Therefore, the model card records the classification as requiring human
+legal and regulatory confirmation before production. This is preferable
+to allowing an AI agent to make a definitive regulatory classification
+without reviewing the actual deployment context.
+
+C. ISO/IEC 42001
+
+The ministry-rag-summarizer supports an AI management system approach by
+documenting the model lifecycle, risk controls, evaluation targets,
+human accountability, controlled changes, and retirement requirements.
+
+One relevant control area is AI lifecycle governance and documented risk
+management. The model card, AIBOM, change records, evaluation gates,
+audit trail, and retirement runbook provide evidence that the AI asset is
+being managed throughout its lifecycle rather than only at deployment.
+
+FRAMEWORK REFLECTION
+
+NIST AI RMF:
+NIST AI RMF gives me a practical risk-management structure through
+GOVERN, MAP, MEASURE, and MANAGE. It helps organize how AI risks are
+identified, evaluated, governed, and treated throughout the lifecycle.
+
+EU AI Act:
+The EU AI Act provides a legal and regulatory risk framework. It requires
+the organization to determine which legal obligations apply based on the
+system's actual classification and use context.
+
+ISO/IEC 42001:
+ISO/IEC 42001 provides an organizational AI management-system approach.
+It helps turn individual AI controls into repeatable policies,
+responsibilities, processes, documentation, monitoring, and continual
+improvement.
+
+The three frameworks are layers rather than competitors. NIST AI RMF
+provides risk-management practices, the EU AI Act establishes applicable
+legal obligations, and ISO/IEC 42001 provides a management-system
+structure for governing AI consistently across the organization.
+
+Human Accountability
+
+AI can assist with mapping evidence to governance frameworks, but it
+should not make the final regulatory classification. An authorized human
+with the appropriate legal, compliance, and organizational context must
+confirm the classification and resulting obligations.

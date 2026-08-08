@@ -1,0 +1,132 @@
+Week 14 — Rep 11: Capacity and Retirement
+Name: Yamini Katti
+
+AI Service: ministry-rag-summarizer
+Registry Type: Hypothetical lifecycle registry
+Review Date: August 8, 2026
+
+MODEL REGISTRY REVIEW
+
+The purpose of this registry review is to ensure that model versions are
+retained only when they have a defined operational or recovery purpose.
+Keeping every historical version indefinitely increases storage,
+governance, audit, and operational complexity.
+
+Version 1 — Successor Model
+Model ID: claude-sonnet-4-6
+Status: LIVE
+Lifecycle Decision: KEEP
+
+Purpose:
+This model represents the approved successor in the migration plan for
+the ministry-rag-summarizer. The live version must remain fully
+documented in the model card, AIBOM, configuration baseline, and audit
+trail.
+
+Retention Decision:
+Keep while it remains the approved production model and continues to
+satisfy evaluation, security, governance, and lifecycle requirements.
+
+
+Version 2 — Previous Approved Version
+Model ID: ministry-rag-summarizer-v1.0
+Status: ROLLBACK-RESERVE
+Lifecycle Decision: KEEP TEMPORARILY
+
+Purpose:
+This version is retained temporarily as a rollback option during the
+controlled migration period.
+
+Retention Decision:
+It should not remain indefinitely. Once the successor completes the
+defined stability window and the human owner confirms that rollback is
+no longer operationally necessary, this version should move to the
+retirement process.
+
+Review Date:
+August 15, 2026
+
+
+Version 3 — Retired Base-Model Configuration
+Model ID: claude-sonnet-4-20250514
+Status: CAST AWAY
+Lifecycle Decision: RETIRE
+
+retire_after: 2026-08-15
+
+Purpose of Retirement:
+This dependency is no longer intended for continued operational use in
+the lifecycle plan. Remaining configuration references should be removed
+after migration evidence, required records, and audit artifacts have
+been preserved.
+
+The retirement process includes:
+- confirming that production no longer depends on the old model ID;
+- checking the repository for remaining references;
+- updating the model card and AIBOM;
+- preserving required evaluation and change evidence;
+- archiving required governance records to immutable WORM storage; and
+- closing the retirement change record with human approval.
+
+
+CAPACITY IMPACT OF KEEPING OLD VERSIONS
+
+Keeping a model version beyond its useful season creates several costs.
+
+Disk and Storage:
+Weights, evaluation outputs, logs, configuration snapshots, and related
+artifacts consume storage capacity.
+
+Catalog Clutter:
+Unnecessary versions make the model registry harder to navigate and make
+it more difficult to determine which assets are actually supported.
+
+Audit Surface:
+Every retained model can increase the number of artifacts that must be
+tracked, reviewed, secured, and explained during an audit.
+
+Security and Maintenance:
+Old dependencies can create additional vulnerability, patching, and
+lifecycle-management obligations.
+
+Operational Confusion:
+If obsolete versions remain visible without clear lifecycle labels,
+administrators may accidentally treat a retired model as an approved
+production or rollback option.
+
+Therefore, retention should be intentional rather than indefinite.
+
+
+REFLECTION — ECCLESIASTES 3:6
+
+Ecclesiastes 3:6 teaches that there is "a time to keep, and a time to
+cast away." I understand this principle in system administration as a
+responsibility to distinguish useful retention from unnecessary
+accumulation.
+
+For this lifecycle plan, I choose to keep the current approved model and
+temporarily keep one rollback-reserve version because each has a defined
+operational purpose. I choose to cast away the retired base-model
+configuration after the migration evidence and required audit records
+have been preserved.
+
+Casting away does not mean deleting evidence carelessly. It means
+removing an obsolete operational dependency deliberately while retaining
+the records required for accountability. Keeping an outdated model only
+because it once worked would increase storage, audit surface, security
+obligations, and confusion about what is actually approved.
+
+The concrete decision in this plan is therefore to retire
+claude-sonnet-4-20250514 from operational use by the internal
+retire_after date of August 15, 2026, after confirming that the successor
+is stable and the required governance evidence has been preserved.
+
+HUMAN ACCOUNTABILITY
+
+AI may help identify unused versions, compare inventories, or recommend
+retirement candidates. However, AI does not authorize destruction,
+retirement, risk acceptance, or retention exceptions.
+
+The accountable human system owner must verify that the asset is no
+longer required, confirm that required evidence has been preserved, and
+approve the final retirement action.

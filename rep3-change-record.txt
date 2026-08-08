@@ -1,0 +1,81 @@
+WEEK 14 — REP 3: CHANGE RECORD
+Name: Yamini Katti
+
+Change ID: CHG-W14-001
+Change Title: Emergency Remediation of CVE-2026-10122
+Change Owner: Yamini Katti
+Priority: EMERGENCY
+Planned Window: Within 24 hours of approval
+
+WHAT
+Apply the vendor-approved security patch that remediates
+CVE-2026-10122 on the reverse proxy protecting the inference API.
+The affected service will be backed up and its current configuration
+recorded before the change.
+
+WHY
+CVE-2026-10122 has a CVSS score of 9.8, is listed as actively
+exploited through KEV, is internet-facing, and has an available fix.
+The deterministic triage process therefore classified it as
+EMERGENCY (patch in 24h). Delaying remediation would leave an
+internet-accessible component exposed to an actively exploited
+remote-code-execution vulnerability.
+
+WHO
+Change implementer: Yamini Katti
+Reviewer/Approver: Authorized system administrator/change manager
+Risk acceptance authority: Authorized human system owner
+
+PRE-CHANGE CHECKS
+1. Confirm that the patch applies to the affected software version.
+2. Record the installed version and current configuration.
+3. Back up the reverse-proxy configuration.
+4. Confirm that a tested rollback package/version is available.
+5. Verify monitoring and service-health checks before implementation.
+
+IMPLEMENTATION
+1. Place the affected service into the approved maintenance window.
+2. Apply the vendor-approved patch.
+3. Restart the service only if required by the patch.
+4. Confirm the new software version.
+5. Run service-health and inference-API connectivity tests.
+6. Review logs for unexpected errors.
+7. Record the result in the change record.
+
+ROLLBACK PLAN
+If the patch causes service failure, unacceptable latency, API
+connectivity problems, or other significant regression, stop the
+change. Restore the previous known-good software version and
+configuration from backup, restart the affected service, and repeat
+the health checks. Document the rollback reason and resulting system
+state in the change record.
+
+DEFERRED RISK
+CVE-2026-10588 currently has no available fix. It will not be
+represented as patched. Compensating controls will be used while the
+vendor fix is unavailable, including restricted access, enhanced
+monitoring, and applicable vendor-recommended mitigations.
+
+RISK ACCEPTANCE
+Risk accepted by: ______________________________
+Role: _________________________________________
+Date: _________________________________________
+Reason/conditions: _____________________________
+
+The risk-acceptance fields must be completed by the authorized human
+decision-maker. AI must not provide, fabricate, or sign this approval.
+
+POST-CHANGE VALIDATION
+Confirm that the patched version is installed, the inference API is
+reachable, monitoring reports normal operation, and no unexpected
+errors appear in the service logs.
+
+REFLECTION
+The most important field that AI must never complete is the human
+risk-acceptance sign-off containing the accountable person's name
+and date. AI may organize evidence or draft a recommendation, but it
+does not possess organizational authority or accountability. A
+human signature converts a recommendation into an accountable
+decision. Leaving that responsibility with an identified human also
+creates an auditable record of who understood and accepted the
+remaining risk.

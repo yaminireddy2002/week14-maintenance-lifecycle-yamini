@@ -1,0 +1,84 @@
+Week 14 — Rep 10: Tracking the Moving Regulation
+Name: Yamini Katti
+Status Verified: August 8, 2026
+
+EU AI ACT — CURRENT STATUS
+
+The EU Artificial Intelligence Act entered into force on August 1,
+2024 and follows a phased application schedule. The original general
+application date was August 2, 2026. However, the implementation
+timeline for specific high-risk AI obligations has changed.
+
+HIGH-RISK AI OBLIGATIONS
+
+The high-risk requirements in Chapter III, Sections 1, 2, and 3 were
+originally associated with the August 2, 2026 application timeline.
+The AI Omnibus changed the schedule.
+
+As of August 8, 2026:
+
+• High-risk AI systems classified under Article 6(2) and Annex III
+  have an application date of December 2, 2027.
+
+• High-risk AI systems classified under Article 6(1) and Annex I,
+  including AI embedded in certain regulated products, have an
+  application date of August 2, 2028.
+
+DIGITAL OMNIBUS STATUS
+
+The Digital/AI Omnibus is no longer merely a pending proposal.
+
+The European Commission originally proposed the AI Omnibus on
+November 19, 2025. A political agreement was reached between the EU
+co-legislators on May 7, 2026. The final AI Omnibus Regulation entered
+into force in July 2026.
+
+Therefore, as of August 8, 2026, the answer to whether the Omnibus has
+been formally adopted is YES.
+
+The current legal timeline establishes December 2, 2027 for the
+relevant Annex III high-risk rules and August 2, 2028 for the relevant
+Annex I product-related high-risk rules.
+
+REFLECTION
+
+Treating regulation as fixed is a maintenance bug because regulatory
+requirements, implementation dates, guidance, standards, and
+interpretations can change after a governance program is created. A
+compliance document that was accurate when written can therefore become
+outdated even though nobody changed the document itself.
+
+I would establish a recurring regulatory-review task for the AI
+governance program. The responsible compliance owner would periodically
+review authoritative EU sources, record the date of verification,
+identify changes to applicable obligations or deadlines, assess their
+impact on the AI inventory, and create change records when governance
+controls require modification.
+
+This process is similar to re-checking a CVE feed. A vulnerability
+assessment represents the known security state at a particular point in
+time; new vulnerabilities and exploitation information can change the
+priority later. Regulatory status should be treated similarly. Both
+require recurring review of authoritative sources rather than assuming
+that a previous snapshot remains correct.
+
+For the ministry-rag-summarizer, I would retain human responsibility for
+the final EU AI Act classification. AI can assist with monitoring,
+summarizing regulatory updates, and identifying potentially affected
+controls, but an authorized human must determine the applicable legal
+classification and approve resulting governance changes.
+
+SOURCES CHECKED
+
+European Commission, Shaping Europe's Digital Future.
+"AI Omnibus enters into force."
+Published July 27, 2026.
+Accessed/verified August 8, 2026.
+
+EUR-Lex.
+Regulation (EU) 2026/1744.
+Accessed/verified August 8, 2026.
+
+European Commission, Shaping Europe's Digital Future.
+"AI Act."
+Accessed/verified August 8, 2026.

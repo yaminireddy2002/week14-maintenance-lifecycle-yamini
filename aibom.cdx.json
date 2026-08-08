@@ -1,0 +1,37 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:12345678-1234-4234-8234-123456789abc",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "machine-learning-model",
+      "name": "ministry-rag-summarizer",
+      "version": "1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "name": "claude-sonnet-4-20250514",
+      "version": "20250514",
+      "description": "Pinned base-model dependency used by the RAG summarizer."
+    },
+    {
+      "type": "data",
+      "name": "ministry-approved-documents",
+      "version": "1.0",
+      "description": "Reference to the approved document dataset used by the RAG workflow."
+    },
+    {
+      "type": "library",
+      "name": "langchain",
+      "version": "PIN-BEFORE-PRODUCTION"
+    },
+    {
+      "type": "library",
+      "name": "pgvector",
+      "version": "PIN-BEFORE-PRODUCTION"
+    }
+  ]
+}

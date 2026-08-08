@@ -1,0 +1,28 @@
+Week 14 — Rep 7: AIBOM Reflection
+Name: Yamini Katti
+
+Reflection
+
+An AIBOM can be understood as an ingredients label for an AI system
+because it records the components that contribute to the deployed
+service. For the ministry RAG summarizer, this includes the pinned base
+model, the approved dataset reference, and software dependencies such
+as LangChain and pgvector.
+
+If the base model receives a deprecation notice, an AIBOM changes the
+migration process significantly. Instead of manually searching from
+memory to determine which systems might depend on the retiring model,
+the team has an inventory that identifies the dependency and the
+service that uses it. Administrators can then determine which
+applications, datasets, libraries, and related lifecycle artifacts must
+be reviewed during migration.
+
+Without an AIBOM, model dependencies can become tribal knowledge. A
+team may discover an overlooked dependency only when the provider
+retires the base model or a production service fails. With an AIBOM,
+the dependency is documented before the incident occurs.
+
+The AIBOM therefore supports maintenance, vulnerability response,
+auditability, and model retirement. It does not make the migration
+decision for the administrator, but it provides the evidence needed
+to identify what must be evaluated and changed.
